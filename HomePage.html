@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DBTC Library Home Page</title>
+
+<style>
+:root {
+    --bg: #f5f5f5;
+    --text: #222;
+    --box: white;
+    --topbar: #3b4d31;
+    --sidebar: #2e3c27;
+}
+
+.dark {
+    --bg: #1b1b1b;
+    --text: #eaeaea;
+    --box: #2a2a2a;
+    --topbar: #222;
+    --sidebar: #161d14;
+}
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    transition: background .3s, color .3s;
+}
+.sidebar {
+    width: 75px;
+    background: var(--sidebar);
+    height: 100vh;
+    position: fixed;
+    left: 0;
+    top: 0;
+    padding-top: 60px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    overflow: hidden;
+    transition: width .3s ease;
+    z-index: 3;
+}
+.sidebar:hover {
+    width: 230px;
+}
+.menu-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    color: white;
+    padding: 10px 15px;
+    cursor: pointer;
+    transition: background .3s, transform .2s;
+}
+
+.menu-item:hover {
+    background: rgba(255, 255, 255, .1);
+    transform: scale(1.03);
+}
+.menu-item img {
+    width: 28px;
+    opacity: 0.9;
+    transition: transform .3s ease, opacity .3s;
+}
+.menu-item:hover img {
+    transform: scale(1.2) rotate(4deg);
+    opacity: 1;
+}
+
+.menu-label {
+    opacity: 0;
+    white-space: nowrap;
+    font-size: 16px;
+    transition: opacity .3s;
+}
+.sidebar:hover .menu-label {
+    opacity: 1;
+}
+
+.menu-link {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+}
+.topbar {
+    height: 60px;
+    background: var(--topbar);
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px 0 90px;
+    font-size: 20px;
+    font-weight: bold;
+}
+.topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+.theme-toggle,
+.sign-out {
+    background: white;
+    padding: 8px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    user-select: none;
+    font-size: 14px;
+    color: black;
+}
+.sign-out:hover {
+    background: #36582d;
+    color: white;
+}
+.content {
+    margin-left: 90px;
+    padding: 20px;
+    transition: margin-left .3s ease;
+}
+.sidebar:hover + .topbar + .content {
+    margin-left: 240px;
+}
+.box {
+    background: var(--box);
+    border-radius: 5px;
+    box-shadow: 0 0 10px #ccc;
+    padding: 25px;
+    width: 100%;
+    max-width: 450px;
+    margin: 0 auto;
+    transition: background .3s, color .3s;
+}
+.center-box {
+    margin-top: 120px;
+    text-align: center;
+    opacity: 25%;
+}
+
+.center-logo {
+    width: 120px;
+    margin-bottom: 15px;
+}
+input {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    background: var(--bg);
+    color: var(--text);
+}
+button {
+    width: 60%;
+    padding: 12px;
+    background: #0d6efd;
+    border: none;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    display: block;
+    margin: 0 auto;
+}
+
+button:hover {
+    background: #0b5cd5;
+}
+</style>
+</head>
+<body>
+    <div class="sidebar">
+        <a href="HomePage.html" class="menu-link">
+            <div class="menu-item">
+                <img src="https://img.icons8.com/ios-filled/30/menu--v1.png">
+                <span class="menu-label">Menu</span>
+            </div>
+        </a>
+        <a href="UserPage.html" class="menu-link">
+            <div class="menu-item">
+                <img src="https://img.icons8.com/ios-filled/50/conference.png">
+                <span class="menu-label">Users</span>
+            </div>
+        </a>
+        <a href="FindBooks.html" class="menu-link">
+            <div class="menu-item">
+                <img src="https://img.icons8.com/ios-filled/50/search.png">
+                <span class="menu-label">Find Books</span>
+            </div>
+        </a>
+        <a href="Attendance.html" class="menu-link">
+            <div class="menu-item">
+                <img src="https://img.icons8.com/fluency-systems-filled/50/today.png">
+                <span class="menu-label">Attendance</span>
+            </div>
+        </a>
+        <a href="LogReports.html" class="menu-link">
+            <div class="menu-item">
+                <img src="https://img.icons8.com/ios-filled/50/document.png">
+                <span class="menu-label">Log Reports</span>
+            </div>
+        </a>
+        <a href="BookDistribution.html" class="menu-link">
+            <div class="menu-item">
+                <img src="https://img.icons8.com/ios-filled/50/book-shelf.png">
+                <span class="menu-label">Book Distribution</span>
+            </div>
+        </a>
+    </div>
+
+    <div class="topbar">
+        <div style="display:flex; align-items:center; gap:12px;">
+            <img src="librarylogo.PNG">
+            <span>DBTC LIBRARY</span>
+        </div>
+
+        <div class="topbar-right">
+            <div class="theme-toggle" id="toggleTheme">☀ Light Mode</div>
+            <div class="sign-out">⎋ Sign Out</div>
+        </div>
+    </div>
+
+    <div class="content">
+        <div class="box center-box">
+            <img src="librarylogo2.png">
+            <h2>WELCOME TO DBTC LIBRARY!</h2>
+            <h2>ARDUA NON TIMEO</h2>
+        </div>
+    </div>
+
+    <script>
+        const toggle = document.getElementById("toggleTheme");
+        const body = document.body;
+
+        if (localStorage.getItem("theme") === "dark") {
+            body.classList.add("dark");
+            toggle.textContent = "⭑☽ Dark Mode";
+        }
+
+        toggle.onclick = () => {
+            body.classList.toggle("dark");
+            const mode = body.classList.contains("dark") ? "dark" : "light";
+            localStorage.setItem("theme", mode);
+            toggle.textContent = mode === "dark" ? "⭑☽ Dark Mode" : "☀ Light Mode";
+        };
+    </script>
+</body>
+</html>
+</body>
+</html>

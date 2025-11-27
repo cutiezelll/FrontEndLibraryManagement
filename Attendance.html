@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>DBTC Library Attendance</title>
+<style>
+  :root {
+    --bg: #f5f5f5;
+    --text: #000000;
+    --container-bg: #fff;
+    --input-bg: #eee;
+    --topbar-bg: #3b4d31;
+    --btn-bg: #d6d6d6;
+    --btn-text: #888;
+    --placeholder-color: #999;
+    --icon-color: #d9d9d9;
+    --icon-hover-bg: #4e6d44;
+  }
+  .dark {
+    --bg: #1b1b1b;
+    --text: #ffffff;
+    --container-bg: #2a2a2a;
+    --input-bg: #3a3a3a;
+    --topbar-bg: #222;
+    --btn-bg: #444;
+    --btn-text: #bbb;
+    --placeholder-color: #bbb;
+    --icon-color: #555;
+    --icon-hover-bg: #6b8e5b;
+  }
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    transition: background 0.3s, color 0.3s;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+  .sidebar {
+    position: fixed;
+    left: 0;
+    top: 60px; 
+    width: 60px;
+    height: calc(100vh - 60px);
+    background: var(--topbar-bg);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 10px 5px;
+    gap: 20px;
+    z-index: 15;
+    overflow: hidden;
+    transition: width 0.3s ease;
+  }
+  .sidebar:hover {
+    width: 200px;
+  }
+  .sidebar a {
+    color: var(--icon-color);
+    text-decoration: none;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    transition: background-color 0.3s, color 0.3s, transform 0.3s;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .sidebar a:hover {
+    background-color: var(--icon-hover-bg);
+    color: white;
+    transform: scale(1.05);
+  }
+  .sidebar a img {
+    width: 28px;
+    height: 28px;
+    flex-shrink: 0;
+    pointer-events: none; 
+    transition: transform 0.3s ease;
+  }
+  .sidebar a:hover img {
+    transform: scale(1.25) rotate(8deg);
+  }
+  .sidebar .label {
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    font-size: 16px;
+    font-weight: 600;
+  }
+  .sidebar:hover .label {
+    opacity: 1;
+  }
+  .topbar {
+    background: var(--topbar-bg);
+    color: white;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+    justify-content: space-between;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 20;
+  }
+  .topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .topbar-left img {
+    height: 40px;
+    width: auto;
+  }
+  .topbar-left span {
+    font-size: 20px;
+    font-weight: 600;
+  }
+  .topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  button.topbar-btn {
+    background: var(--btn-bg);
+    color: var(--btn-text);
+    border: none;
+    padding: 8px 14px;
+    border-radius: 5px;
+    font-size: 14px;
+    cursor: pointer;
+    user-select: none;
+    transition: background-color 0.3s, color 0.3s;
+  }
+ #signOut:hover {
+    background: #1a5503;
+    color: white;
+}
+
+#themeToggle {
+    cursor: pointer;
+}
+
+#themeToggle:hover {
+    background: var(--btn-bg);
+    color: var(--btn-text);
+}
+  main {
+    flex-grow: 1;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 90px 20px 20px 70px; /* top + left for sidebar expanded */
+    transition: padding-left 0.3s ease;
+  }
+  .sidebar:hover ~ main {
+    padding-left: 210px;
+  }
+  .sidebar-title {
+  color: white;
+  font-size: 17px;
+  font-weight: 700;
+  margin-left: 10px;
+  margin-bottom: 10px;
+  opacity: 1;
+  white-space: nowrap;}
+  .container {
+    background: var(--container-bg);
+    padding: 30px 40px;
+    border-radius: 18px;
+    box-shadow: 0 6px 18px rgba(0, 100, 8, 0.15);
+    width: 500px;
+    max-width: 95vw;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  h1 {
+    font-weight: normal;
+    font-size: 22px;
+    text-align: center;
+    margin-bottom: 20px;
+  }
+  input, textarea {
+    background: var(--input-bg);
+    border: none;
+    border-radius: 20px;
+    padding: 12px 20px;
+    font-size: 15px;
+    color: var(--text);
+    width: 100%;
+    box-sizing: border-box;
+  }
+  input::placeholder, textarea::placeholder {
+    color: var(--placeholder-color);
+    font-style: italic;
+  }
+  .row {
+    display: flex;
+    gap: 10px;
+  }
+  .row input {
+    flex: 1;
+    text-align: center;
+  }
+  .month { max-width: 80px; }
+  .day { max-width: 60px; }
+  .year { max-width: 70px; }
+  .time { max-width: 90px; }
+  textarea {
+    resize: none;
+    height: 60px;
+  }
+  .print-btn {
+    margin-top: 12px;
+    background: var(--btn-bg);
+    color: var(--btn-text);
+    font-style: italic;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    height: 45px;
+  }
+  .print-btn:hover {
+    background: #154701;
+    color: rgb(255, 255, 255);
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-left">
+    <span>DBTC LIBRARY</span>
+  </div>
+  <div class="topbar-right">
+    <button id="themeToggle" class="topbar-btn">☀ Light Mode</button>
+    <button id="signOut" class="topbar-btn">⎋ Sign Out</button>
+  </div>
+</header>
+
+<nav class="sidebar" aria-label="Sidebar Navigation">
+
+  <a href="HomePage.html" title="Main Menu" aria-label="Main Menu">
+    <img src="https://img.icons8.com/ios-filled/30/menu--v1.png" alt="" />
+    <span class="label">Main Menu</span>
+  </a>
+
+  <a href="UserPage.html" title="Users" aria-label="Users">
+    <img src="https://img.icons8.com/ios-filled/50/conference.png" alt="" />
+    <span class="label">Users</span>
+  </a>
+
+  <a href="FindBooks.html" title="Find Books" aria-label="Find Books">
+    <img src="https://img.icons8.com/ios-filled/50/search.png" alt="" />
+    <span class="label">Find Books</span>
+  </a>
+
+  <a href="Attendance.html" title="Attendance" aria-label="Attendance">
+    <img src="https://img.icons8.com/fluency-systems-filled/50/today.png" alt="" />
+    <span class="label">Attendance</span>
+  </a>
+
+  <a href="LogReports.html" title="Log Reports" aria-label="Log Reports">
+    <img src="https://img.icons8.com/ios-filled/50/document.png" alt="" />
+    <span class="label">Log Reports</span>
+  </a>
+
+  <a href="BookDistribution.html" title="Book Distribution" aria-label="Book Distribution">
+    <img src="https://img.icons8.com/ios-filled/50/book-shelf.png" alt="" />
+    <span class="label">Book Distribution</span>
+  </a>
+</nav>
+<main>
+  <section class="container" aria-label="Daily Attendance Form">
+    <h1>DAILY ATTENDANCE</h1>
+    <input type="text" placeholder="Name of the Student" aria-label="Name of the Student" />
+    <div class="row">
+      <input type="text" placeholder="Month" class="month" aria-label="Month" />
+      <input type="text" placeholder="Day" class="day" aria-label="Day" />
+      <input type="text" placeholder="Year" class="year" aria-label="Year" />
+      <input type="text" placeholder="Time" class="time" aria-label="Time" />
+    </div>
+    
+    <input type="text" placeholder="Grade Level/Year" aria-label="Grade Level or Year" />
+    <textarea placeholder="Input Purpose" aria-label="Input Purpose"></textarea>
+    <textarea placeholder="Signature" aria-label="Signature"></textarea>
+
+    <button class="print-btn" onclick="window.print()">Print Attendance</button>
+  </section>
+</main>
+<script>
+  const themeToggle = document.getElementById('themeToggle');
+  const body = document.body;
+
+  if(localStorage.getItem('theme') === 'dark') {
+    body.classList.add('dark');
+    themeToggle.textContent = '⭑☽ Dark Mode';
+  }
+  themeToggle.onclick = () => {
+    body.classList.toggle('dark');
+    if(body.classList.contains('dark')){
+      themeToggle.textContent = '⭑☽ Dark Mode';
+      localStorage.setItem('theme', 'dark');
+    } else {
+      themeToggle.textContent = '☀ Light Mode';
+      localStorage.setItem('theme', 'light');
+    }
+  };
+  document.getElementById('signOut').onclick = () => {
+    alert('Signing out...');
+  };
+</script>
+</body>
+</html>

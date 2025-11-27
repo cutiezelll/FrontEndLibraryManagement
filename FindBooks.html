@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>DBTC Library Find Book</title>
+<style>
+:root {
+    --bg: #f5f5f5;
+    --text: #222;
+    --box: white;
+    --topbar: #3b4d31;
+    --sidebar: #2e3c27;
+    --container-bg: #eee;
+    --outer-bg: #d7eef7;
+    --inner-bg: #ffffff;
+}
+.dark {
+    --bg: #1b1b1b;
+    --text: #eaeaea;
+    --box: #2a2a2a;
+    --topbar: #222;
+    --sidebar: #161d14;
+    --container-bg: #333;
+    --outer-bg: #2f3b40;
+    --inner-bg: #444;
+}
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    transition: .3s;
+}
+.fade {
+    animation: fadeIn .5s ease;
+}
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.sidebar {
+    width: 75px;
+    background: var(--sidebar);
+    height: 100vh;
+    position: fixed;
+    left: 0;
+    top: 0;
+    padding-top: 60px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    overflow: hidden;
+    transition: width .3s ease;
+    z-index: 10;
+}
+.sidebar:hover {
+    width: 230px;
+}
+.menu-link {
+    text-decoration: none;
+    color: white;
+}
+.menu-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    color: white;
+    padding: 12px 15px;
+    cursor: pointer;
+    transition: .3s ease;
+}
+.menu-item:hover {
+    background: rgba(255,255,255,.15);
+    transform: translateX(4px) scale(1.03);
+}
+.menu-item img {
+    width: 28px;
+    transition: transform .3s ease;
+}
+.menu-item:hover img {
+    transform: scale(1.25) rotate(8deg);
+}
+.menu-label {
+    font-size: 16px;
+    opacity: 0;
+    transition: opacity .3s ease;
+}
+.sidebar:hover .menu-label {
+    opacity: 1;
+}
+.topbar {
+    height: 60px;
+    background: var(--topbar);
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 25px 0 90px;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.theme-toggle, .sign-out {
+    background: white;
+    color: black;
+    padding: 5px 10px;
+    font-size: 13px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: .3s;
+}
+ .sign-out:hover {
+    background: #4e6d44;
+    color: white;
+}
+.form-card {
+    background: var(--box);
+    padding: 30px 50px;
+    border-radius: 18px;
+    width: 500px;
+    box-shadow: 0 6px 18px rgba(0,0,0,.15);
+    animation: fadeIn .5s ease;
+}
+.content {
+    margin-left: 110px;
+    padding: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+input {
+    padding: 6px 12px;
+    width: 100%;
+    height: 18px;
+    background: var(--container-bg);
+    border: none;
+    border-radius: 8px;
+    margin-bottom: 22px;
+    font-size: 15px;
+    transition: .3s;
+}
+input:focus, input:hover {
+    outline: none;
+    box-shadow: 0 0 8px #0b5c2c;
+}
+.find-btn {
+    width: 200px;
+    height: 55px;
+    background: #0b5c2c;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 17px;
+    cursor: pointer;
+    transition: .3s;
+}
+.find-btn:hover {
+    background: #0e7a3c;
+    transform: scale(1.05);
+}
+.back-btn {
+    width: 200px;
+    height: 55px;
+    background: #333;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 17px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.back-btn:hover {
+    background: #555;
+    transform: scale(1.05);
+}
+.parent {
+    display: flex;
+    justify-content: center;}
+.page2-wrapper {
+    display: none;
+}
+.outer-box {
+    width: 600px;
+    height: 470px;
+    background: var(--outer-bg);
+    border-radius: 20px;
+    margin: 70px auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.inner-box {
+    width: 500px;
+    height: 310px;
+    background: var(--inner-bg);
+    border-radius: 15px;
+    text-align: center;
+    padding-top: 40px;
+}
+.input-small {
+    width: 320px;
+    height: 50px;
+    background: #d9d9d9;
+    border: none;
+    border-radius: 10px;
+    font-size: 17px;
+    margin-top: 20px;
+    text-align: center;
+}
+</style>
+</head>
+<body>
+<div class="sidebar">
+
+    <a href="HomePage.html" class="menu-link">
+        <div class="menu-item">
+            <img src="https://img.icons8.com/ios-filled/30/menu--v1.png">
+            <span class="menu-label">Main Menu</span>
+        </div>
+    </a>
+
+    <a href="UserPage.html" class="menu-link">
+        <div class="menu-item">
+            <img src="https://img.icons8.com/ios-filled/50/conference.png">
+            <span class="menu-label">Users</span>
+        </div>
+    </a>
+
+    <a href="FindBooks.html" class="menu-link">
+        <div class="menu-item">
+            <img src="https://img.icons8.com/ios-filled/50/search.png">
+            <span class="menu-label">Find Books</span>
+        </div>
+    </a>
+
+    <a href="Attendance.html" class="menu-link">
+        <div class="menu-item">
+            <img src="https://img.icons8.com/fluency-systems-filled/50/today.png">
+            <span class="menu-label">Attendance</span>
+        </div>
+    </a>
+
+    <a href="LogReports.html" class="menu-link">
+        <div class="menu-item">
+            <img src="https://img.icons8.com/ios-filled/50/document.png">
+            <span class="menu-label">Log Reports</span>
+        </div>
+    </a>
+
+    <a href="BookDistribution.html" class="menu-link">
+        <div class="menu-item">
+            <img src="https://img.icons8.com/ios-filled/50/book-shelf.png">
+            <span class="menu-label">Book Distribution</span>
+        </div>
+    </a>
+
+</div>
+<div class="topbar">
+    <div style="display:flex; align-items:center; gap:12px;">
+        <img src="librarylogo.PNG" style="height:48px;">
+        DBTC LIBRARY
+    </div>
+    <div class="topbar-right">
+        <div class="theme-toggle" id="toggleTheme">☀ Light Mode</div>
+        <div class="sign-out">⎋ Sign Out</div>
+    </div>
+</div>
+<div id="page1" class="content fade">
+    <div class="form-card">
+        <input id="author" placeholder="Author / Title">
+        <input id="genre" placeholder="Genre">
+        <input id="isbn" placeholder="ISBN">
+        <input id="titlepage" placeholder="Title Page">
+        <input id="ref" placeholder="Library / Reference Codes">
+        <input id="publisher" placeholder="Publisher">
+        <input id="pubdate" placeholder="Publication Date">
+        <button class="find-btn" onclick="validateForm()">Find Book</button>
+    </div>
+</div>
+<div id="page2" class="page2-wrapper fade">
+    <div class="outer-box">
+        <div class="inner-box">
+            <h2>BOOK IS AVAILABLE!</h2>
+            <input class="input-small" placeholder="Number of Books Available">
+            <button class="back-btn" onclick="goToPage1()">GO BACK</button>
+        </div>
+    </div>
+</div>
+<script>
+const toggle = document.getElementById("toggleTheme");
+const body = document.body;
+
+if (localStorage.getItem("theme") === "dark") {
+    body.classList.add("dark");
+    toggle.textContent = "⭑☽ Dark Mode";
+}
+
+toggle.onclick = () => {
+    body.classList.toggle("dark");
+    const mode = body.classList.contains("dark") ? "dark" : "light";
+    localStorage.setItem("theme", mode);
+    toggle.textContent = mode === "dark" ? "⭑☽ Dark Mode" : "☀ Light Mode";
+};
+function goToPage2() {
+    document.getElementById("page1").style.display = "none";
+    document.getElementById("page2").style.display = "block";
+}
+function goToPage1() {
+    document.getElementById("page2").style.display = "none";
+    document.getElementById("page1").style.display = "flex";
+}
+function validateForm() {
+    let fields = [
+        document.getElementById("author"),
+        document.getElementById("genre"),
+        document.getElementById("isbn"),
+        document.getElementById("titlepage"),
+        document.getElementById("ref"),
+        document.getElementById("publisher"),
+        document.getElementById("pubdate"),
+    ];
+    let valid = true;
+    fields.forEach(input => {
+        if (input.value.trim() === "") {
+            input.style.boxShadow = "0 0 10px red";
+            valid = false;
+        } else {
+            input.style.boxShadow = "0 0 8px #0b5c2c";
+        }
+    });
+    if (!valid) return;
+    goToPage2();
+}
+</script>
+</body>
+</html>

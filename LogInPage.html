@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DBTC Library Login Page</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: "Times New Roman", serif;
+            background: linear-gradient(#3d5036 100%);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .login-container {
+            background: white;
+            width: 400px;
+            padding: 30px;
+            padding-top: 60px;
+            border-radius: 12px;
+            position: relative;
+            box-shadow: 0px 5px 18px rgba(0, 0, 0, 0.25);
+            text-align: center;
+        }
+
+         .logo-wrapper {
+            width: 120px;          /* bigger */
+            height: 120px;         
+            background: white;
+            border-radius: 50%;
+            border: 4px solid white;   /* thin white stroke */
+            position: absolute;
+            top: -75px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.20);
+            }
+
+           .logo-wrapper img {
+            width: 155px;   
+            height: 155px;
+            }
+
+        h2 {
+            font-size: 28px;
+            margin-bottom: 25px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+             .input-group {
+             position: relative;
+             margin: 20px auto;
+             width: 85%;
+             display: flex;
+             align-items: center;
+             }
+
+             .input-group img {
+             width: 22px;
+             height: 22px;
+             position: absolute;
+             top: 50%;
+             transform: translateY(-50%);
+             }
+
+           
+          .input-group img:first-child {
+          left: 0;
+          }
+          .toggle-password {
+          width: 22px;
+          height: 22px;
+          position: absolute;
+          right: 10px;          
+          top: 50%;
+          transform: translateY(-50%);
+          cursor: pointer;
+        }
+       .input-group input {
+            width: 100%;
+            padding: 12px 35px 12px 35px; 
+            border: none;
+            border-bottom: 1px solid #777;
+            outline: none;
+            font-size: 15px;
+          }
+
+        .forgot {
+            text-align: right;
+            margin-bottom: 20px;
+            margin-top: -8px;
+        }
+
+        .forgot a {
+            font-size: 14px;
+            color: #005bb5;
+            text-decoration: none;
+        }
+
+        .forgot a:hover {
+            text-decoration: underline;
+        }
+
+        .login-btn {
+         background-color: #0047b1;        
+         color: white;
+         padding: 12px 25px;
+         border: none;
+         border-radius: 8px;
+         cursor: pointer;
+         font-size: 16px;
+         transition: 0.3s ease;           
+        }
+        .login-btn:hover {
+          background-color: #052a92;        
+          transform: scale(1.05);           
+          box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);  
+         }
+        .footer-text {
+            margin-top: 25px;
+            font-size: 14px;
+            color: #444;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-container">
+
+        <div class="logo-wrapper">
+            <img src="images/librarylogo.png">
+        </div>
+
+        <h2>DBTC LIBRARY</h2>
+
+       <div class="input-group">
+             <img src="images/user.png">
+             <input type="text" id="email" placeholder="Username">
+             </div>
+
+             <div class="input-group">
+             <img src="images/lock.png">
+             <input type="password" id="password" placeholder="Password">
+              
+             <img src="images/eye.png" class="toggle-password" id="togglePassword">
+             </div>
+
+       
+            <div class="forgot">
+            <a href="ForgotPasswordPage.html">Forgot password?</a>
+            </div>
+        <button class="login-btn" onclick="window.location.href='HomePage.html';">
+            LOG IN
+          </button>
+
+        <div class="footer-text">
+            For Librarians & Working Scholars only
+        </div>
+    </div>
+    <script>
+    fetch("http://localhost:5153/LogIn")
+  .then(res => res.json())
+  .then(data => console.log(data));
+  fetch("http://localhost:5153/LogIn")
+    .then(res => res.json())
+    .then(data => console.log(data));
+
+const myLib = require('./myLib.js');
+import myLib from './myLib.js';
+app.use(cors());
+
+app.get("/api/test", (req, res) => {
+  res.json({ message: "Connected successfully!" });
+});
+
+app.listen(3000, () => console.log("Backend running on port 3000"));
+
+</script>
+    <script>
+        
+        function login() {
+            const correctEmail = "dbtclibrary@dbtc-cebu-edu.ph";
+            const correctPassword = "Bosco_12345";
+            let email = document.getElementById("email").value;
+            let password = document.getElementById("password").value;
+            if (email === correctEmail && password === correctPassword) {
+                alert("Login Successful! Welcome to DBTC Library.");
+            } else {
+                alert("Invalid email or password. Please try again.");
+            }
+        }
+            const togglePassword = document.getElementById("togglePassword");
+const password = document.getElementById("password");
+
+togglePassword.addEventListener("click", function () {
+    if (password.type === "password") {
+        password.type = "text";
+        togglePassword.src = "images/eye-off.png";  // show eye-off
+    } else {
+        password.type = "password";
+        togglePassword.src = "images/eye.png";      // back to eye
+    }
+});      
+</script>   
+</body>
+</html>

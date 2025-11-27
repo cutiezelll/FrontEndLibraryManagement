@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>DBTC Library Log Report</title>
+
+<style>
+:root {
+    --bg: #f4f4f4;
+    --text: #111;
+    --card-bg: white;
+    --input-bg: #f7f7f7;
+    --header-bg: #2f3d29;
+    --sidebar-bg: #2f3d29;
+    --button-bg: #e8e8e8;
+}
+.dark {
+    --bg: #1c1c1c;
+    --text: #fff;
+    --card-bg: #2a2a2a;
+    --input-bg: #3a3a3a;
+    --button-bg: #444;
+}
+body {
+    margin: 0;
+    font-family: "Arial", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    transition: .3s ease;
+}
+button {
+    cursor: pointer;
+}
+.sidebar {
+    width: 80px;
+    height: 100vh;
+    background: var(--sidebar-bg);
+    position: fixed;
+    top: 0;
+    left: 0;
+    padding-top: 80px;
+    transition: width .3s ease;
+    overflow: hidden;
+}
+.sidebar:hover {
+    width: 230px;
+}
+
+.menu-link {
+    text-decoration: none;
+}
+
+.menu-item {
+    display: flex;
+    align-items: center;
+    color: white;
+    padding: 15px 18px;
+    transition: .3s ease;
+}
+.menu-item:hover {
+    background: rgba(255,255,255,0.15);
+    transform: translateX(4px);
+}
+
+.menu-item img {
+    width: 32px;
+}
+.menu-label {
+    margin-left: 18px;
+    font-size: 16px;
+    opacity: 0;
+    transition: opacity .3s ease;
+}
+.sidebar:hover .menu-label {
+    opacity: 1;
+}
+.header {
+    background: var(--header-bg);
+    height: 70px;
+    margin-left: 80px;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 30px;
+    font-size: 26px;
+    letter-spacing: 1px;
+}
+
+.header-right {
+    display: flex;
+    gap: 15px;
+}
+
+.theme-toggle {
+    background: white;
+    color: black;
+    padding: 7px 14px;
+    font-size: 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    border: 1px solid white;
+    transition: .3s ease;
+    font-weight: bold;
+}
+.sign-out {
+    background: white;
+    color: black;
+    padding: 7px 14px;
+    font-size: 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    border: 1px solid white;
+    transition: .3s ease;
+    font-weight: bold;
+}
+
+.sign-out:hover {
+    background: #000000;
+    color: white;
+}
+.main-content {
+    margin-left: 80px;
+    padding: 40px;
+}
+.form-box {
+    width: 75%;
+    background: var(--card-bg);
+    margin: auto;
+    padding: 40px;
+    border-radius: 14px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+    text-align: center;
+}
+.form-title {
+    font-size: 28px;
+    margin-bottom: 25px;
+}
+.input-field {
+    width: 80%;
+    padding: 14px;
+    margin: 12px auto;
+    background: var(--input-bg);
+    border: none;
+    border-radius: 10px;
+    font-size: 15px;
+    display: block;
+}
+.date-row {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+.small-input {
+    padding: 8px 8px;
+    width: 18%;
+    background: var(--input-bg);
+    border: none;
+    border-radius: 10px;
+}
+.print-btn {
+    background: var(--button-bg);
+    padding: 12px 40px;
+    border: none;
+    border-radius: 10px;
+    font-size: 15px;
+    margin-top: 20px;
+}
+</style>
+</head>
+<body>
+<div class="sidebar">
+
+    <a href="HomePage.html" class="menu-link">
+        <div class="menu-item">
+            <img src="https://img.icons8.com/ios-filled/30/menu--v1.png">
+            <span class="menu-label">Main Menu</span>
+        </div>
+    </a>
+
+    <a href="UserPage.html" class="menu-link">
+        <div class="menu-item">
+            <img src="https://img.icons8.com/ios-filled/50/conference.png">
+            <span class="menu-label">Users</span>
+        </div>
+    </a>
+
+    <a href="FindBooks.html" class="menu-link">
+        <div class="menu-item">
+            <img src="https://img.icons8.com/ios-filled/50/search.png">
+            <span class="menu-label">Find Books</span>
+        </div>
+    </a>
+
+    <a href="Attendance.html" class="menu-link">
+        <div class="menu-item">
+            <img src="https://img.icons8.com/fluency-systems-filled/50/today.png">
+            <span class="menu-label">Attendance</span>
+        </div>
+    </a>
+
+    <a href="LogReports.html" class="menu-link">
+        <div class="menu-item">
+            <img src="https://img.icons8.com/ios-filled/50/document.png">
+            <span class="menu-label">Log Reports</span>
+        </div>
+    </a>
+
+    <a href="BookDistribution.html" class="menu-link">
+        <div class="menu-item">
+            <img src="https://img.icons8.com/ios-filled/50/book-shelf.png">
+            <span class="menu-label">Book Distribution</span>
+        </div>
+    </a>
+
+</div>
+
+<!-- ===== TOP BAR ===== -->
+<div class="header">
+    <div>DBTC LIBRARY</div>
+
+    <div class="header-right">
+        <div class="theme-toggle" id="toggleTheme">☀ Light Mode</div>
+        <div class="sign-out">⎋ Sign Out</div>
+    </div>
+</div>
+
+<!-- ===== MAIN CONTENT ===== -->
+<div class="main-content">
+
+    <div class="form-box">
+        <div class="form-title">LOG REPORT</div>
+
+        <input type="text" class="input-field" placeholder="Name of the Student Who borrowed">
+        <input type="text" class="input-field" placeholder="Number Of Books Borrowed">
+        <input type="text" class="input-field" placeholder="Name Of Book/s Borrowed">
+
+        <div class="date-row">
+            <input type="text" class="small-input" placeholder="Month">
+            <input type="text" class="small-input" placeholder="Day">
+            <input type="text" class="small-input" placeholder="Year">
+            <input type="text" class="small-input" placeholder="Time">
+        </div>
+
+        <input type="text" class="input-field" placeholder="Librarian In-Charge">
+
+        <button class="print-btn" onclick="window.print()">Print</button>
+    </div>
+</div>
+
+<script>
+const toggle = document.getElementById("toggleTheme");
+const body = document.body;
+
+if (localStorage.getItem("theme") === "dark") {
+    body.classList.add("dark");
+    toggle.textContent = "⭑☽ Dark Mode";
+}
+toggle.onclick = () => {
+    body.classList.toggle("dark");
+
+    const mode = body.classList.contains("dark") ? "dark" : "light";
+    localStorage.setItem("theme", mode);
+
+    toggle.textContent = 
+        mode === "dark" ? "⭑☽ Dark Mode" : "☀ Light Mode";
+};
+</script>
+</body>
+</html>
